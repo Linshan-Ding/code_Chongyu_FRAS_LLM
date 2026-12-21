@@ -49,11 +49,14 @@ problem name: dynamic scheduling of reconfigurable human--robot collaborative as
 Blue marks (author's instructions of 2026-12-17 and 2026-12-21): the sources wrap the passages that the author
 checks in `\marked{...}`, and `main.tex` and the supplement print them in blue. On 2026-12-21 the author asked to
 delete the blue statements of the main text, most of them defensive, to move those that must stay to the
-supplement, blue there, to condense the rest, and to keep one blue-marked main file. The main text keeps six
+supplement, blue there, to condense the rest, and to keep one blue-marked main file. The main text kept six
 condensed blue passages: the legend of Table I, the provenance and the exploratory status of the tests in
 Section V-A, the non-significant ablation changes in Section V-D, the earlier use of the pre-registered panels in
 Section V-F, the restriction of the decision-time claim to sizes M and L in Section V-G and the pointer to the
-limitations in Section VI. The other passages are in Supplementary Sections S1, S2, S4 to S7 and the new S8. For
+limitations in Section VI. The author then deleted five of them on Overleaf (`786a273`) and kept the restriction
+to sizes M and L unmarked; asked whether to restore the exploratory and descriptive statements in plain text,
+the author decided on 2026-12-21 to keep them deleted (“保持删除”). The main text has no blue passage now. The other
+passages are in Supplementary Sections S1, S2, S4 to S7 and the new S8. For
 submission, the definition of `\marked` is made plain in both documents.
 
 ## Sections
