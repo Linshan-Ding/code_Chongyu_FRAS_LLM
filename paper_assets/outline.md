@@ -22,6 +22,11 @@ problem name: dynamic scheduling of reconfigurable human--robot collaborative as
 - Compare all six frozen baselines. Use two-sided design-level rank tests with Holm correction over 12 contrasts.
   The generalization intervals against PCE-R and PCE-RC include zero: Table V shows them, and Supplementary
   Section S4 states it.
+- Abstract and fourth contribution: they state a significant reduction relative to the best compared method
+  without naming the set. The 7.3% reduction and its significance hold on the main set; on the generalization
+  set the reduction is 3.7%, and the intervals against PCE-R and PCE-RC include zero. After this note, the
+  author decided on 2026-12-21 to keep the wording (“保持现写法”). Section V-B, Table V and Supplementary
+  Section S4 report both sets.
 - Report all five ablations, including the A5 matched-budget random search. It changes the offline search.
   A1 to A4 change online decisions. Neither A5 contrast is significant after correction. Fig. 6 shows all of
   them, Section V-D states that only A4 on both sets and A1 on the main set are significant, and Supplementary
