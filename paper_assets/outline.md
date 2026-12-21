@@ -4,6 +4,8 @@ status: confirmed (2026-12-16, by the corresponding author: "直接用推荐题�
 outline proposed in the session; the title was confirmed with “Collaborative” retained). Revised on 2026-12-17 at
 the author's request without changing the sections: the D4 set and scenario D4 are removed from both documents,
 the contributions are stated by the novelty of the problem and of the method, and the cover letter is shortened.
+Revised on 2026-12-21 at the author's request without changing the sections: the blue passages of the main text
+are deleted, moved to the supplement (blue there) or condensed, and `main.tex` is the single blue-marked main file.
 template: IEEEtran journal, double-anonymous review version with a separate supplementary document
 target: IEEE Transactions on Evolutionary Computation (regular paper, at most 14 pages in the review format)
 paper method: FARS, implemented by `pce_current.MainPolicy`. The repository uses `fars` in result tables.
@@ -18,9 +20,12 @@ problem name: dynamic scheduling of reconfigurable human--robot collaborative as
   generator and selection criteria apply to future searches. The measured policies and costs come from the
   original records.
 - Compare all six frozen baselines. Use two-sided design-level rank tests with Holm correction over 12 contrasts.
-  State that the generalization interval against PCE-R includes zero.
+  The generalization intervals against PCE-R and PCE-RC include zero: Table V shows them, and Supplementary
+  Section S4 states it.
 - Report all five ablations, including the A5 matched-budget random search. It changes the offline search.
-  A1 to A4 change online decisions. Neither A5 contrast is significant after correction.
+  A1 to A4 change online decisions. Neither A5 contrast is significant after correction. Fig. 6 shows all of
+  them, Section V-D states that only A4 on both sets and A1 on the main set are significant, and Supplementary
+  Section S5 reports the other changes, A5 included.
 - Use [the verified results](facts/results.md) and [experiment notes](facts/experiments.md) when revising the text.
 - Contributions (author's instruction of 2026-12-17): the first item states the new factors of the problem
   relative to scheduling studies of human--robot collaboration with given jobs and to dynamic reconfigurable shops;
@@ -30,16 +35,21 @@ problem name: dynamic scheduling of reconfigurable human--robot collaborative as
   the evidence, including the A5 result. No first-use claim is made for LLM-guided evolution in this problem class,
   because Huang et al. (2025) applied it to human--robot collaborative manufacturing.
 - Provenance: all design runs preceded the restriction of the benchmark to D1 and D3 and used the larger original
-  design sets (144 development and 36 validation cases). The paper states this, the score terms that referred to
-  the removed scenario, and that no design run was repeated, without reporting any result on the removed cases.
-  The author confirmed on 2026-12-17 that this disclosure stays as written (“保留来源说明”).
+  design sets (144 development and 36 validation cases). Section V-A states this in two blue sentences, and
+  Supplementary Sections S1-D, S2 and S6-E give the score terms that referred to the removed scenario, the two
+  disabled options and that no design run was repeated, without reporting any result on the removed cases. The
+  author confirmed on 2026-12-17 that the disclosure stays (“保留来源说明”) and asked on 2026-12-21 to move the
+  blue passages of the main text to the supplement.
 
-Check copy (author's instruction of 2026-12-17: mark the unfavourable statements and results of the main text in
-blue, and keep the unmarked main file): the sources wrap these passages in `\marked{...}`. `main.tex` prints them
-unchanged, and `main-marked.tex`, written by `scripts/make_marked.py`, prints them in blue. The marks cover results
-in which FARS is not the best method or a difference is not significant, statements that restrict the evidence, weak
-effects of components, qualifiers that restrict a favourable statement, limitations, and the unfavourable results of
-PCE. The headings, the text and the results did not change.
+Blue marks (author's instructions of 2026-12-17 and 2026-12-21): the sources wrap the passages that the author
+checks in `\marked{...}`, and `main.tex` and the supplement print them in blue. On 2026-12-21 the author asked to
+delete the blue statements of the main text, most of them defensive, to move those that must stay to the
+supplement, blue there, to condense the rest, and to keep one blue-marked main file. The main text keeps six
+condensed blue passages: the legend of Table I, the provenance and the exploratory status of the tests in
+Section V-A, the non-significant ablation changes in Section V-D, the earlier use of the pre-registered panels in
+Section V-F, the restriction of the decision-time claim to sizes M and L in Section V-G and the pointer to the
+limitations in Section VI. The other passages are in Supplementary Sections S1, S2, S4 to S7 and the new S8. For
+submission, the definition of `\marked` is made plain in both documents.
 
 ## Sections
 1. Introduction
@@ -75,7 +85,7 @@ PCE. The headings, the text and the results did not change.
 The acknowledgment of the signed version carries the funding and the AI-use statement from submission.yaml; the
 review copy carries neither (authors' edit of 2026-12-07). The data and code statement closes the abstract.
 
-## Supplementary material (separate PDF, sections S1 to S7)
+## Supplementary material (separate PDF, sections S1 to S8)
 - S1 Instance generator, events and test sets, with the bounds of the tiny cases
 - S2 FARS in detail: parameter bounds and starting values, search objective, prompt, evolved parameters of every run
 - S3 Compared methods: program language, PCE family, EoH, GPHH and random edits; budgets and their use
@@ -86,6 +96,8 @@ review copy carries neither (authors' edit of 2026-12-07). The data and code sta
 - S6 The pre-registered study: seventeen methods and four rules on three panels, the diagnosis of PCE, the revised
   PCE, and the controller with same-event replacement and its audit
 - S7 Reproducibility: public data and commands, trajectory audits, names in the paper and in the code
+- S8 Limitations of the evidence and the experiments that would address them (moved from the conclusion on
+  2026-12-21)
 
 ## Figures, tables and algorithms
 - Fig. 1 the system and one decision (schematic, two columns), Section III

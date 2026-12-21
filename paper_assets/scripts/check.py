@@ -38,8 +38,8 @@ Checks (new checks are folded into the existing items; the numbering is shared w
  29. an anonymized manuscript leaks no identity (switch, author block, reviewer's view)
  34. every other document of the manuscript folder (supplement, title page, cover letter) discards the .aux
      file of another document: Overleaf compiles them all under one job name (see overleaf_check.py)
- 35. the check copy main-marked.tex, when the folder holds one, is the current main.tex with the blue
-     definition of \\marked (see make_marked.py)
+ 35. passages wrapped in \\marked{...} are read without the wrapper; a note reminds that main.tex prints
+     them in blue until the definition is made plain for submission
 
 The working files of the writing process live in the code repository under paper_assets/ (outline.md,
 facts/*.md, facts/notation.csv, facts/glossary.csv, revision/); formats in the skill's
@@ -61,7 +61,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from make_marked import COPY as CHECK_COPY, check_copy_of
 from stylecheck import prose_of, run_style_checks, unwrap
 
 ASSETS = Path(__file__).resolve().parents[1]      # paper_assets/ in the code repository: outline, fact lists, revision notes
@@ -107,12 +106,12 @@ problems: list[str] = []
 notes: list[str] = []
 
 
-# The check copy of the manuscript (CHECK_COPY, main-marked.tex) is main.tex with the passages of \marked{...}
-# printed in color. It is the one further root document that the manuscript folder may hold beside main.tex.
+# \marked{...} wraps the passages that the authors check. main.tex and the supplement print them in blue while
+# the authors revise the text, and plainly once the definition is \newcommand{\marked}[1]{#1}.
 
 
 def source(p: Path) -> str:
-    """A manuscript source as the checks read it: the wrapper \\marked{...} of the check copy is transparent."""
+    """A manuscript source as the checks read it: the wrapper \\marked{...} is transparent."""
     return unwrap(p.read_text(encoding="utf-8"))
 
 
@@ -450,7 +449,7 @@ if not ZH:
         problems.append(f"float never referenced in the text: {l}")
 
     # ---- 1 (cont.): one root document, one meaning per symbol, no code-side names in the prose ----
-    roots = sorted(f.name for f in ROOT.glob("*.tex") if f.name not in {"zh-draft.tex", CHECK_COPY}
+    roots = sorted(f.name for f in ROOT.glob("*.tex") if f.name != "zh-draft.tex"
                    and re.search(r"^[^%\n]*\\documentclass", f.read_text(encoding="utf-8", errors="replace"), re.M))
     if roots != ["main.tex"]:
         problems.append(f"root documents {roots}: the manuscript folder holds exactly one file with \\documentclass, main.tex "
@@ -937,23 +936,19 @@ if not ZH and guard_tpl.exists():
     for doc in sorted(ROOT.rglob("*.tex")):
         rel = doc.relative_to(ROOT).as_posix()
         doc_text = doc.read_text(encoding="utf-8", errors="replace")
-        # the check copy is main.tex with one other definition and therefore leaves the same .aux file
-        if rel in {"main.tex", CHECK_COPY} or not re.search(r"^\s*\\documentclass", strip_comments(doc_text), re.M):
+        if rel == "main.tex" or not re.search(r"^\s*\\documentclass", strip_comments(doc_text), re.M):
             continue
         if guard_src.replace("<<document>>", rel).strip() not in doc_text:
             problems.append(f"overleaf: {rel} lacks the .aux guard of templates/aux-guard.tpl.tex under its own name -- "
                             "Overleaf compiles every document as 'output', and the .aux file of main.tex stops this one")
 
-# 35: the check copy belongs to the current main.tex -----------------------------
-if not ZH and (ROOT / CHECK_COPY).exists():
-    try:
-        wanted = check_copy_of((ROOT / "main.tex").read_text(encoding="utf-8"))
-    except ValueError as e:
-        problems.append(f"check copy: {e}")
-    else:
-        if (ROOT / CHECK_COPY).read_text(encoding="utf-8") != wanted:
-            problems.append(f"check copy: {CHECK_COPY} is not the current main.tex with the blue definition of \\marked -- "
-                            "rerun make_marked.py, or apply the same edit to both files")
+# 35: the passages for the authors are printed in blue only while the text is revised ---------------
+if not ZH:
+    for doc in (ROOT / "main.tex", ROOT / "supplement" / "supplement.tex"):
+        if doc.exists() and re.search(r"^[^%\n]*\\DeclareRobustCommand\{\\marked\}\[1\]\{\\textcolor",
+                                      doc.read_text(encoding="utf-8"), re.M):
+            notes.append(f"marked: {doc.relative_to(ROOT).as_posix()} prints \\marked{{...}} in blue -- "
+                         "replace the definition by \\newcommand{\\marked}[1]{#1} for the submitted version")
 
 # ---- report ---------------------------------------------------------------
 print(f"sources : {len(SOURCES)} files" + (" (zh style-only mode)" if ZH else ""))

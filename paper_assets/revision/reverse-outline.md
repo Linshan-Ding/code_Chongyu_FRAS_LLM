@@ -4,8 +4,6 @@
 - (1-introduction.tex) Existing studies address parts of this problem.
 - (1-introduction.tex) Evolutionary computation automates this design.
 - (1-introduction.tex) This paper separates the two tasks.
-- (2-literature.tex) \smallskip
-\parbox{\columnwidth}{\scriptsize For a cited study, a check mark means that its title states the attribute, 
 - (2-literature.tex) Reconfigurable manufacturing systems adjust their capacity and functionality by changing their modules~ .
 - (2-literature.tex) Dynamic scheduling reacts to events such as order arrivals by rescheduling or by online dispatching~ .
 - (2-literature.tex) Lookahead policies select a decision by simulating its consequences~ .
@@ -26,7 +24,6 @@
 - (4-method.tex) Operation starts are then selected on   one at a time.
 - (4-method.tex) The evolutionary algorithm searches   offline with an archive, three parents per generation and the LLM as the variation
 - (4-method.tex) The LLM thus replaces the mutation and crossover operators of a conventional evolutionary algorithm.
-- (4-method.tex) The score  , the criteria and the case counts above are those of the released algorithm.
 - (5-experiments.tex) All instances are drawn from the generator of Section~ , whose distributions are listed in Supplementary Section~ .
 - (5-experiments.tex) Every case is a distinct instance.
 - (5-experiments.tex) \smallskip
@@ -35,21 +32,19 @@
 - (5-experiments.tex) Three compared methods are variants of paired conditional evolution (PCE), the program-evolution method of the pre-regis
 - (5-experiments.tex) All LLM-based methods, including FARS, queried DeepSeek-V4.1-Flash with thinking enabled and high reasoning effort.
 - (5-experiments.tex) Each of the \NDesignsFARS{} runs of FARS and the \NDesignsControls{} runs of the compared methods was simulated once on 
-- (5-experiments.tex) The comparison is retrospective.
+- (5-experiments.tex) Supplementary Section~ reports the pilot runs.
 - (5-experiments.tex) \smallskip
 \parbox{\columnwidth}{\scriptsize   is the mean of FARS minus that of the method in minutes, with the relativ
 - (5-experiments.tex) FARS attained the lowest mean tardiness of the seven methods on both test sets (Table~ ), with \MainFARS{} min on the ma
 - (5-experiments.tex) On the generalization set, the mean of FARS was \GenRed{}\% lower than that of the best compared method, \GenBestName{}.
 - (5-experiments.tex) Fig.~ compares the case means of FARS with those of the best compared method of each set.
 - (5-experiments.tex) Fig.~ resolves the main-set comparison by factor level, and Supplementary Table~ lists the underlying means.
-- (5-experiments.tex) The schedules of FARS also differ from those of the compared methods (Supplementary Table~ ).
 - (5-experiments.tex) Five ablations change one element of FARS in each of the ten design runs.
 - (5-experiments.tex) Without the rollouts (A4), the mean tardiness increased by \NoRolloutMain{} min or \NoRolloutMainPct{}\% on the main set
-- (5-experiments.tex) The other two components had no significant effect.
-- (5-experiments.tex) The random search (A5) reached \RandomSearchMainMean{} min on the main set and \RandomSearchGenMean{} min on the general
+- (5-experiments.tex) Whether its parameters were evolved with the LLM or found by the random search of A5, the scheduler had a lower mean tha
 - (5-experiments.tex) Fig.~ shows the evolved parameters of the ten runs within their bounds (Supplementary Table~ ).
 - (5-experiments.tex) The compared methods originate from an earlier study whose protocol was locked before its test panels were generated (Su
-- (5-experiments.tex) These panels had been used before FARS was designed, and Table~ is therefore descriptive.
+- (5-experiments.tex) These panels had been used before FARS was designed, so that Table~ , restricted to the present scenarios, is descriptiv
 - (5-experiments.tex) Fig.~ relates the test-panel means to the simulation effort of the design runs.
 - (5-experiments.tex) A design run of FARS issued \CallsFARS{} LLM queries and received \TokensFARSk{}k output tokens on average, with a range
 - (5-experiments.tex) The evolved scheduler operates without LLM inference.
@@ -57,6 +52,5 @@
 - (5-experiments.tex) Short-term order forecasts were most valuable when due dates were tight, where their removal (A1 in Fig.~ ) added \NoFor
 - (5-experiments.tex) The scheduler decides an event within milliseconds and operates without LLM inference during production.
 - (6-conclusion.tex) This paper formulated the dynamic scheduling of reconfigurable human--robot collaborative assembly as a semi-Markov deci
-- (6-conclusion.tex) In a retrospective comparison on \NTest{} test instances with six methods that evolve complete scheduling programs, FARS
-- (6-conclusion.tex) The evidence has several limitations.
-- (6-conclusion.tex) These limitations indicate directions for future research.
+- (6-conclusion.tex) In the comparison on \NTest{} test instances with six methods that evolve complete scheduling programs, FARS attained th
+- (6-conclusion.tex) Supplementary Section~ discusses the limitations of the evidence and the experiments that would address them.

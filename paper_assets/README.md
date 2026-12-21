@@ -8,7 +8,6 @@
 python paper_assets/scripts/derive.py
 PAPER_ROOT=../latex_IEEE_Chongyu_FRAS_LLM python paper_assets/scripts/make_tables.py
 python paper_assets/figures/build_all.py
-PAPER_ROOT=../latex_IEEE_Chongyu_FRAS_LLM python paper_assets/scripts/make_marked.py
 PAPER_ROOT=../latex_IEEE_Chongyu_FRAS_LLM python paper_assets/scripts/check.py
 ```
 
@@ -18,7 +17,7 @@ PAPER_ROOT=../latex_IEEE_Chongyu_FRAS_LLM python paper_assets/scripts/check.py
 
 只在本代码仓库检查数据和表格时，第二条命令也可以写成 `python paper_assets/scripts/make_tables.py --paper runs/paper-check`。完整论文的源文件另行维护。代码仓库提供派生数据、制表程序和插图。
 
-稿件源文件用 `\marked{...}` 包住正文中对 FARS 不利的表述和结果，供作者检查。`main.tex` 照常排印这些内容；`make_marked.py` 由 `main.tex` 生成检查用副本 `main-marked.tex`，其中这些内容排成蓝色。表 V 和表 VI 中的标识由 `make_tables.py` 按规则写入，各检查脚本读取源文件时会先去掉这层包装。
+稿件源文件用 `\marked{...}` 包住需要作者检查的表述，`main.tex` 和补充材料都把它们排成蓝色。按作者 2026-12-21 的要求，正文只保留少量精简后的标蓝句，其余标蓝内容已删去或移入补充材料，不再另设检查用副本。投稿前把两份文件中的定义改为 `\newcommand{\marked}[1]{#1}` 即可去掉颜色，`check.py` 会给出提示。生成的表格不带标识，各检查脚本读取源文件时会先去掉这层包装。
 
 历史稿件的工作区：
 

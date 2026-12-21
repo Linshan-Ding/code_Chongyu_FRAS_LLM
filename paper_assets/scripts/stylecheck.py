@@ -106,8 +106,9 @@ def strip_macro(t: str, name: str, nargs: int) -> str:
     return "".join(out)
 
 
-# Wrappers that mark a passage for the authors and print nothing of their own: main-marked.tex prints the argument
-# of \marked{...} in color, and main.tex prints it unchanged. Every check reads the passage without the wrapper.
+# Wrappers that mark a passage for the authors and print nothing of their own: \marked{...} prints its argument in
+# blue while the authors revise the text, and unchanged in the submitted version. Every check reads the passage
+# without the wrapper.
 TRANSPARENT_MACROS = ("marked",)
 
 
