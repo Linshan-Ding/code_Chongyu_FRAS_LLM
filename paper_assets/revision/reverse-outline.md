@@ -44,7 +44,7 @@
 - (5-experiments.tex) Whether its parameters were evolved with the LLM or found by the random search of A5, the scheduler had a lower mean tha
 - (5-experiments.tex) Fig.~ shows the evolved parameters of the ten runs within their bounds (Supplementary Table~ ).
 - (5-experiments.tex) The compared methods originate from an earlier study whose protocol was locked before its test panels were generated (Su
-- (5-experiments.tex) These panels had been used before FARS was designed, so that Table~ , restricted to the present scenarios, is descriptiv
+- (5-experiments.tex) Among the 19 automated designs, which comprise the 17 methods, PCE-R and FARS, FARS had the lowest mean on the test pane
 - (5-experiments.tex) Fig.~ relates the test-panel means to the simulation effort of the design runs.
 - (5-experiments.tex) A design run of FARS issued \CallsFARS{} LLM queries and received \TokensFARSk{}k output tokens on average, with a range
 - (5-experiments.tex) The evolved scheduler operates without LLM inference.
@@ -53,4 +53,4 @@
 - (5-experiments.tex) The scheduler decides an event within milliseconds and operates without LLM inference during production.
 - (6-conclusion.tex) This paper formulated the dynamic scheduling of reconfigurable human--robot collaborative assembly as a semi-Markov deci
 - (6-conclusion.tex) In the comparison on \NTest{} test instances with six methods that evolve complete scheduling programs, FARS attained th
-- (6-conclusion.tex) Supplementary Section~ discusses the limitations of the evidence and the experiments that would address them.
+- (6-conclusion.tex) A further direction for future research is an LLM that also proposes new pressure signals or plan generators under the s
