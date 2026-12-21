@@ -546,8 +546,8 @@ if not ZH:
             nxt = next(((title, sec) for pos, title, sec in heads if pos > m.start()), None)
             if lab and nxt and nxt[1] and page.get(lab.group(1), 0) > page.get(nxt[1], 10 ** 6):
                 msg = (f"float {lab.group(1)} is set on page {page[lab.group(1)]}, after Section '{nxt[0]}' has started on "
-                       f"page {page[nxt[1]]} -- move its source up to the paragraph that first cites it, or put \\FloatBarrier "
-                       f"before that section")
+                       f"page {page[nxt[1]]} -- move its source up, before the paragraph that first cites it; a \\FloatBarrier "
+                       f"before that section also works but can leave the foot of the page before it blank")
                 (notes if 0 <= flat.find("\\appendix") < m.start() else problems).append(msg)      # appendix: a note
     else:
         notes.append("main.aux not found: float positions not checked (run latexmk first)")
