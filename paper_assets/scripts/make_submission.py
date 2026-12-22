@@ -312,7 +312,7 @@ else:                                                 # IEEEtran: one \author wi
                  for t in a["affiliations"]]
         mail = f" (e-mail: {esc(a['email'])})" if a.get("email") else ""
         thanks.append(f"\\thanks{{{esc(a['name'])} is with {where[0]}" + "".join(f", and also with {w}" for w in where[1:]) + f"{mail}.}}")
-    thanks.append("\\thanks{Corresponding author: " + " and ".join(esc(a["name"]) for a in corr) + ".}")
+    thanks.append("\\thanks{Corresponding author" + ("s" if len(corr) > 1 else "") + ": " + " and ".join(esc(a["name"]) for a in corr) + ".}")
     lines = list(switches) + ["\\author{" + byline + "%\n" + "%\n".join(thanks) + "}"]
 if not anon:
     fm.write_text("% generated from submission.yaml by make_submission.py -- do not edit\n" + "\n".join(lines) + "\n", encoding="utf-8")
