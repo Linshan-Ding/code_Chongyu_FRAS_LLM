@@ -22,22 +22,19 @@
 - (4-method.tex) A rollout simulates the released unfinished orders and the forecast orders from the current state to completion under a 
 - (4-method.tex) Relocation plans are evaluated only when a reconfiguration is feasible, that is, when the dwell time has elapsed, the co
 - (4-method.tex) Operation starts are then selected on   one at a time.
-- (4-method.tex) The evolutionary algorithm searches   offline with an archive, three parents per generation and the LLM as the variation
-- (4-method.tex) The LLM thus replaces the mutation and crossover operators of a conventional evolutionary algorithm.
-- (5-experiments.tex) All instances are drawn from the generator of Section~ , whose distributions are listed in Supplementary Section~ .
-- (5-experiments.tex) Every case is a distinct instance.
-- (5-experiments.tex) \smallskip
-\parbox{\columnwidth}{\scriptsize All methods start from the same public starting point and use the same deve
+- (4-method.tex) The evolutionary algorithm searches   offline with an archive and three parents per generation (Algorithm~ ).
+- (4-method.tex) After the three generations, the finalists comprise the nine offspring with the lowest score and the best offspring by t
+- (5-experiments.tex) The three sizes of Table~ are crossed with two arrival scenarios, two loads and two relocation multipliers, which yields
+- (5-experiments.tex) The test cases are drawn from a seed namespace that was used by no design run, rule tuning or earlier panel.
 - (5-experiments.tex) Table~ lists the compared methods.
 - (5-experiments.tex) Three compared methods are variants of paired conditional evolution (PCE), the program-evolution method of the pre-regis
 - (5-experiments.tex) All LLM-based methods, including FARS, queried DeepSeek-V4.1-Flash with thinking enabled and high reasoning effort.
 - (5-experiments.tex) Each of the \NDesignsFARS{} runs of FARS and the \NDesignsControls{} runs of the compared methods was simulated once on 
-- (5-experiments.tex) Supplementary Section~ reports the pilot runs.
 - (5-experiments.tex) \smallskip
 \parbox{\columnwidth}{\scriptsize   is the mean of FARS minus that of the method in minutes, with the relativ
 - (5-experiments.tex) FARS attained the lowest mean tardiness of the seven methods on both test sets (Table~ ), with \MainFARS{} min on the ma
 - (5-experiments.tex) On the generalization set, the mean of FARS was \GenRed{}\% lower than that of the best compared method, \GenBestName{}.
-- (5-experiments.tex) Fig.~ compares the case means of FARS with those of the best compared method of each set.
+- (5-experiments.tex) Wins exceeded losses against every compared method on both sets (Table~ ).
 - (5-experiments.tex) Fig.~ resolves the main-set comparison by factor level, and Supplementary Table~ lists the underlying means.
 - (5-experiments.tex) Five ablations change one element of FARS in each of the ten design runs.
 - (5-experiments.tex) Without the rollouts (A4), the mean tardiness increased by \NoRolloutMain{} min or \NoRolloutMainPct{}\% on the main set
@@ -46,11 +43,8 @@
 - (5-experiments.tex) The compared methods originate from an earlier study whose protocol was locked before its test panels were generated (Su
 - (5-experiments.tex) Among the 19 automated designs, which comprise the 17 methods, PCE-R and FARS, FARS had the lowest mean on the test pane
 - (5-experiments.tex) Fig.~ relates the test-panel means to the simulation effort of the design runs.
-- (5-experiments.tex) A design run of FARS issued \CallsFARS{} LLM queries and received \TokensFARSk{}k output tokens on average, with a range
-- (5-experiments.tex) The evolved scheduler operates without LLM inference.
-- (5-experiments.tex) The rollout comparison of relocation plans was most beneficial where relocations were slow.
-- (5-experiments.tex) Short-term order forecasts were most valuable when due dates were tight, where their removal (A1 in Fig.~ ) added \NoFor
-- (5-experiments.tex) The scheduler decides an event within milliseconds and operates without LLM inference during production.
+- (5-experiments.tex) A design run of FARS issued \CallsFARS{} LLM queries and received \TokensFARSk{}k output tokens on average, against \Tok
+- (5-experiments.tex) On average, the decisions of an episode required \DecSFARS{} s under FARS on size S, \DecMFARS{} s on M and \DecLFARS{} 
+- (5-experiments.tex) The margin of FARS over the best compared method was larger where relocations were slow (Fig.~ ), so that plants in whic
 - (6-conclusion.tex) This paper formulated the dynamic scheduling of reconfigurable human--robot collaborative assembly as a semi-Markov deci
 - (6-conclusion.tex) In the comparison on \NTest{} test instances with six methods that evolve complete scheduling programs, FARS attained th
-- (6-conclusion.tex) A further direction for future research is an LLM that also proposes new pressure signals or plan generators under the s
