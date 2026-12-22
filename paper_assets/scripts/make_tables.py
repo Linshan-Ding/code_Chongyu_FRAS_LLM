@@ -478,7 +478,7 @@ for e in SETS:
 # ---- Table VI: pre-registered panels -------------------------------------------------------------------------------
 H = {(r["panel"], r["method"]): r for r in hist}
 PANELS = ("old-confirmatory", "old-generalisation", "old-tiny")
-shown = [FARS, "pce-revised", "pce-random-cases", "random-edits", "eoh", "pce-single-agent", "pce", "gphh",
+shown = [FARS, "pce-revised", "pce-random-cases", "random-edits", "eoh", "pce-single-agent", "gphh-10x", "pce", "gphh",
          "Starting program", "Urgent-ATC", "Periodic-ATC", "RH-ALNS", "Fixed-ATC"]
 HNAME = {**SHORT, "pce": "PCE", "gphh": "GPHH", "Starting program": "Starting program", "Urgent-ATC": "Urgent-ATC",
          "Periodic-ATC": "Periodic-ATC", "RH-ALNS": "RH-ALNS", "Fixed-ATC": "Fixed-ATC"}
